@@ -51,7 +51,7 @@ MetaRealm first person camera control:
  * W S A D for forward, backward, strafe, left and right
  * Hold down mouse-right button to look around
 
-**[https://aca-ama-frontend.victoriouspond-ae9c07d8.southeastasia.azurecontainerapps.io](https://aca-ama-frontend.victoriouspond-ae9c07d8.southeastasia.azurecontainerapps.io)**
+**[https://aca-ama-frontend.thankfulflower-de12609a.eastus.azurecontainerapps.io](https://aca-ama-frontend.thankfulflower-de12609a.eastus.azurecontainerapps.io)**
 
 ### Microsoft Teams chatbot
 
