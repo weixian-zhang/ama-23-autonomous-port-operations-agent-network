@@ -3,6 +3,7 @@ import type { Server } from 'http';
 import { FleetMarketChatAgent } from './agents/fleet-market/FleetMarketChatAgent.js';
 import { CraneAuctioneerAgentChat } from './agents/crane-auctioneer/CraneAuctioneerAgentChat.js';
 import { YardKingAgentChat } from './agents/yard-king/YardKingAgentChat.js';
+import { LLM_CHAT_AGENTS_ENABLED, LLM_CHAT_DISABLED_MESSAGE } from './agents/llm-chat-guard.js';
 import { sendToTeams } from './bot.js';
 
 const clients = new Set<WebSocket>();
@@ -27,6 +28,12 @@ export function setupWebSocket(server: Server): WebSocketServer {
         const { type, message: userMessage } = message as { type?: string; message?: string };
 
         if (type === 'hive-fleet-market' && userMessage) {
+          // Don't relay anonymous public input to Teams while the agents are disabled.
+          if (!LLM_CHAT_AGENTS_ENABLED) {
+            ws.send(JSON.stringify({ type: 'fleet-market', message: LLM_CHAT_DISABLED_MESSAGE }));
+            return;
+          }
+
           // Also forward to Teams
           await sendToTeams(userMessage);
 

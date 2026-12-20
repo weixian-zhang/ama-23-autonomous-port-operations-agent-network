@@ -1,6 +1,7 @@
 import { AzureChatOpenAI } from '@langchain/openai'
 import { HumanMessage, SystemMessage, type BaseMessage } from '@langchain/core/messages'
 import { DefaultAzureCredential, getBearerTokenProvider } from '@azure/identity'
+import { LLM_CHAT_AGENTS_ENABLED, LLM_CHAT_DISABLED_MESSAGE } from '../llm-chat-guard.js'
 import { readFileSync } from 'fs'
 import { fileURLToPath } from 'url'
 import { dirname, join } from 'path'
@@ -28,6 +29,8 @@ export class YardKingAgentChat {
   }
 
   async chat(userMessage: string): Promise<string> {
+    if (!LLM_CHAT_AGENTS_ENABLED) return LLM_CHAT_DISABLED_MESSAGE
+
     this.history.push(new HumanMessage(userMessage))
 
     const response = await this.model.invoke(this.history)

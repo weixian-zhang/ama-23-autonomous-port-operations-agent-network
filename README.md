@@ -152,6 +152,10 @@ export AZURE_OPENAI_BASE_PATH="https://<your-resource>.openai.azure.com/openai/d
 export AZURE_OPENAI_DEPLOYMENT_NAME="gpt-4o"
 export AZURE_OPENAI_API_VERSION="2024-08-01-preview"
 
+# The Fleet Market, Crane Auctioneer and Yard King chat agents are disabled
+# by default (no Azure OpenAI calls). Opt in locally only:
+export ENABLE_LLM_CHAT_AGENTS=true
+
 npm run dev                 # tsx watch on http://localhost:3978
 ```
 
